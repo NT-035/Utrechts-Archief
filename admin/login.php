@@ -14,8 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = strtolower(trim((string) ($_POST['email'] ?? '')));
     $wachtwoord = (string) ($_POST['wachtwoord'] ?? '');
 
+<<<<<<< HEAD
     if ($email === '' || $wachtwoord === '' || mb_strlen($email) > 150 || strlen($wachtwoord) > 200) {
         $fout = 'Vul je gebruikersnaam en wachtwoord in.';
+=======
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $wachtwoord === '' || mb_strlen($email) > 150 || strlen($wachtwoord) > 200) {
+        $fout = 'Vul een geldig e-mailadres en wachtwoord in.';
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     } else {
         try {
             $fout = probeer_in_te_loggen($email, $wachtwoord);
@@ -43,8 +48,13 @@ admin_kop('Inloggen');
   <form method="post" class="formulier" novalidate>
     <?= csrf_veld() ?>
     <label class="veld">
+<<<<<<< HEAD
       <span>Gebruikersnaam of e-mailadres</span>
       <input type="text" name="email" value="<?= e($email) ?>" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="150" autofocus>
+=======
+      <span>E-mailadres</span>
+      <input type="email" name="email" value="<?= e($email) ?>" autocomplete="username" required maxlength="150" autofocus>
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     </label>
     <label class="veld">
       <span>Wachtwoord</span>

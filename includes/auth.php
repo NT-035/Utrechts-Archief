@@ -103,18 +103,27 @@ function probeer_in_te_loggen(string $email, string $wachtwoord): ?string
         return 'Te veel mislukte pogingen. Probeer het over ' . config()['inloggen']['venster_minuten'] . ' minuten opnieuw.';
     }
 
+<<<<<<< HEAD
     // Inloggen kan met de gebruikersnaam of met het e-mailadres.
     $stmt = db_schrijven()->prepare(
         'SELECT id, naam, email, wachtwoord_hash FROM gebruikers WHERE gebruikersnaam = :naam OR email = :email LIMIT 1'
     );
     $stmt->execute(['naam' => $email, 'email' => $email]);
+=======
+    $stmt = db_schrijven()->prepare('SELECT id, naam, email, wachtwoord_hash FROM gebruikers WHERE email = :email');
+    $stmt->execute(['email' => $email]);
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     $rij = $stmt->fetch();
 
     // Ook bij een onbekend e-mailadres een hash controleren, zodat de responstijd niets verraadt.
     $hash = $rij['wachtwoord_hash'] ?? password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
     if (!password_verify($wachtwoord, $hash) || !$rij) {
         registreer_mislukte_poging($email);
+<<<<<<< HEAD
         return 'Gebruikersnaam of wachtwoord klopt niet.';
+=======
+        return 'E-mailadres of wachtwoord klopt niet.';
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     }
 
     if (password_needs_rehash($rij['wachtwoord_hash'], PASSWORD_DEFAULT)) {

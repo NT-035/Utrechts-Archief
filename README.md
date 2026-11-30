@@ -33,6 +33,7 @@ Langs de route verschijnen infopunten met bronnen uit het archief. Gebouwd volge
 
 Op de echte server: zet HTTPS aan (de redirect staat klaar in `.htaccess`). De sessiecookie wordt dan automatisch `Secure`.
 
+<<<<<<< HEAD
 ## Inhoud
 
 De inhoud komt uit *Bronmateriaal_en_info.pdf* van Het Utrechts Archief: **8 infopunten** in de volgorde van de route
@@ -40,12 +41,24 @@ De inhoud komt uit *Bronmateriaal_en_info.pdf* van Het Utrechts Archief: **8 inf
 3 Kalisbrug, 5 Stadhuisbrug) met de teksten uit het bronmateriaal en **17 archiefbeelden** (max. 3 per plek) in `uploads/hua/`.
 De film (Polygoon, 1929) begint net voor de Gaardbrug en eindigt onder de Stadhuisbrug. De tijdstippen van de bruggen
 zijn afgelezen uit de film; verfijn ze in het CMS met "Gebruik huidige videotijd".
+=======
+## Voorbeeldinhoud
+
+De seed bevat **30 infopunten** en een route langs de echte Oudegracht van de Gaardbrug (bij de Domtoren) tot de Bezembrug
+(± 375 m, grachtlijn uit OpenStreetMap). De teksten zijn neutrale kijkopdrachten en de bronnen zijn een placeholder-afbeelding.
+Vervang ze via het CMS door het bronmateriaal van HUA. Controleer ook de tijdstippen zodra de echte film er is:
+- **CMS → Infopunten → punt bewerken**: met "Gebruik huidige videotijd" neem je het tijdstip direct uit de film.
+- **CMS → Route**: tik op de kaart om routepunten toe te voegen, sleep ze, of verdeel de tijden gelijkmatig.
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 
 ## Gedrag op het digibord
 
 - Tik op een nummer op de kaart: de video vaart (vooruit of achteruit) naar die plek.
 - *Vooruit varen / Terug varen*: browsers kunnen video niet achteruit afspelen, dus bij terug varen springt de speler steeds een stukje terug.
+<<<<<<< HEAD
 - Bij elk infopunt **stopt de boot 5 seconden** (instelbaar) en vaart dan vanzelf verder. Raakt een bezoeker het infovak aan, dan wacht de boot tot er op *Verder varen* wordt getikt.
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 - Een infopaneel gaat vanzelf weer dicht als de boot verder vaart, tenzij een bezoeker het heeft aangeraakt.
 - Na 2 minuten zonder aanraking (instelbaar) gaat de site terug naar het startscherm. Bewuste keuze: de teller loopt alleen als de film **stilstaat**,
   zodat een familie die rustig kijkt niet halverwege wordt teruggestuurd.

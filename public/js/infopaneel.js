@@ -15,6 +15,7 @@ const TYPE_LABEL = { foto: 'Foto', kaart: 'Kaart', film: 'Film', document: 'Docu
 const AFBEELDING = /\.(jpe?g|png|webp|gif|svg)$/i;
 
 export class Infopaneel {
+<<<<<<< HEAD
   constructor(el, { nummerVan, onBron, onAanraking, onGesloten, onVerder }) {
     this.el = el;
     this.nummerVan = nummerVan;
@@ -22,6 +23,12 @@ export class Infopaneel {
     this.onAanraking = onAanraking;   // de bezoeker raakt het paneel aan (leest mee)
     this.onGesloten = onGesloten;     // de bezoeker sluit het paneel
     this.onVerder = onVerder;         // de bezoeker tikt op 'Verder varen'
+=======
+  constructor(el, { nummerVan, onBron }) {
+    this.el = el;
+    this.nummerVan = nummerVan;
+    this.onBron = onBron;
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     this.huidig = null;
     this.vastgezet = false;
     this.weggeklikt = null;
@@ -32,9 +39,13 @@ export class Infopaneel {
     this.$('#infopaneel-sluiten').addEventListener('click', () => {
       this.weggeklikt = this.huidig?.id ?? null;
       this.sluit();
+<<<<<<< HEAD
       this.onGesloten?.();
     });
     this.$('#info-verder').addEventListener('click', () => this.onVerder?.());
+=======
+    });
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     this.$('#info-meer-knop').addEventListener('click', () => {
       const open = this.$('#info-meer').hidden;
       this.$('#info-meer').hidden = !open;
@@ -43,6 +54,7 @@ export class Infopaneel {
       this.vastgezet = true;
     });
     // Scrollen of tikken in het paneel = de bezoeker leest mee
+<<<<<<< HEAD
     el.addEventListener('pointerdown', (e) => {
       this.vastgezet = true;
       if (!e.target.closest('#info-verder, #infopaneel-sluiten')) this.onAanraking?.();
@@ -74,6 +86,9 @@ export class Infopaneel {
 
   verbergAftellen() {
     this.$('#info-stop').hidden = true;
+=======
+    el.addEventListener('pointerdown', () => { this.vastgezet = true; });
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   }
 
   /** Aanroepen bij elke tijdsupdate met het actieve punt (of null). */
@@ -95,7 +110,10 @@ export class Infopaneel {
     this.huidig = punt;
     this.vastgezet = doorGebruiker;
     this.weggeklikt = null;
+<<<<<<< HEAD
     this.verbergAftellen();
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 
     this.$('#info-nummer').textContent = String(this.nummerVan(punt));
     this.$('#info-titel').textContent = punt.titel;
@@ -121,7 +139,10 @@ export class Infopaneel {
   }
 
   sluit() {
+<<<<<<< HEAD
     this.verbergAftellen();
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     this.el.hidden = true;
     this.huidig = null;
     this.vastgezet = false;

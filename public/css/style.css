@@ -539,6 +539,7 @@ button { font: inherit; color: inherit; }
 .colofon__klein { font-size: .85rem !important; color: var(--inkt-zacht); }
 @media (max-width: 900px) { .colofon__blokken { grid-template-columns: 1fr; gap: .6rem; } }
 @media (max-width: 700px) { .startscherm__logo { width: 4.5rem; height: 4.5rem; } }
+<<<<<<< HEAD
 
 /* ---------- Stoppen bij een infopunt: aftellen en 'Verder varen' ---------- */
 .infopaneel__stop {
@@ -561,3 +562,5 @@ button { font: inherit; color: inherit; }
 .startscherm__uitnodiging strong { color: var(--goud); }
 /* Tijdens een stop bij een infopunt: geen grote afspeelknop over de film */
 .stopt .film__groot-afspelen { display: none; }
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19

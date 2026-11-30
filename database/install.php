@@ -105,11 +105,16 @@ try {
         );
         $stmt->execute(['n' => $opt['admin-naam'] ?? 'Beheerder', 'e' => $email, 'h' => password_hash($ww, PASSWORD_DEFAULT)]);
         echo "CMS-beheerder '$email' aangemaakt of bijgewerkt.\n";
+<<<<<<< HEAD
     } elseif ((int) $pdo->query('SELECT COUNT(*) FROM gebruikers')->fetchColumn() === 0) {
         // Standaardaccount voor ontwikkeling: gebruikersnaam 'admin', wachtwoord 'admin'.
         $pdo->prepare('INSERT INTO gebruikers (naam, gebruikersnaam, email, wachtwoord_hash) VALUES (:n, :g, :e, :h)')
             ->execute(['n' => 'Admin', 'g' => 'admin', 'e' => 'admin@oudegracht.local', 'h' => password_hash('admin', PASSWORD_DEFAULT)]);
         echo "CMS-beheerder aangemaakt: gebruikersnaam 'admin', wachtwoord 'admin'. Wijzig dit vóór gebruik in het archief!\n";
+=======
+    } else {
+        echo "Tip: voeg --admin-email=… --admin-wachtwoord=… toe om een CMS-beheerder aan te maken.\n";
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     }
 
     echo "Klaar.\n";
@@ -145,7 +150,11 @@ function seed_als_sql(): string
 
     foreach ($data['bronnen'] as $b) {
         $sql .= 'INSERT INTO bronnen (punt_id, type, titel, bestandspad, bijschrift, bronvermelding, jaar) '
+<<<<<<< HEAD
             . 'SELECT id, ' . implode(', ', [$q($b['type']), $q($b['titel']), $q($b['bestandspad']), $q($b['bijschrift']), $q($b['bronvermelding']), $q($b['jaar'])])
+=======
+            . 'SELECT id, ' . implode(', ', [$q($b['type']), $q($b['titel']), $q($b['bestandspad']), $q($b['bijschrift']), $q($b['bronvermelding']), $b['jaar']])
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
             . ' FROM punten WHERE volgorde = ' . $b['punt_volgorde'] . " ORDER BY id LIMIT 1;\n";
     }
 

@@ -11,13 +11,20 @@ USE oudegracht;
 CREATE TABLE IF NOT EXISTS gebruikers (
   id              INT UNSIGNED  NOT NULL AUTO_INCREMENT,
   naam            VARCHAR(100)  NOT NULL,
+<<<<<<< HEAD
   gebruikersnaam  VARCHAR(50)   NULL,             -- inloggen kan met gebruikersnaam of e-mail
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   email           VARCHAR(150)  NOT NULL,
   wachtwoord_hash VARCHAR(255)  NOT NULL,
   aangemaakt_op   DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+<<<<<<< HEAD
   UNIQUE KEY uq_gebruikers_email (email),
   UNIQUE KEY uq_gebruikers_gebruikersnaam (gebruikersnaam)
+=======
+  UNIQUE KEY uq_gebruikers_email (email)
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 ) ENGINE=InnoDB;
 
 -- Infopunten langs de gracht
@@ -65,7 +72,11 @@ CREATE TABLE IF NOT EXISTS route_punten (
 -- Sleutel-waardeparen (videobestand, inactiviteitstijd, ...)
 CREATE TABLE IF NOT EXISTS instellingen (
   sleutel VARCHAR(50)  NOT NULL,
+<<<<<<< HEAD
   waarde  TEXT         NOT NULL,
+=======
+  waarde  VARCHAR(255) NOT NULL,
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   PRIMARY KEY (sleutel)
 ) ENGINE=InnoDB;
 

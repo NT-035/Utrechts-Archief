@@ -19,8 +19,13 @@ $aandachtspunten = [];
 if (!$videoBestaat) {
     $aandachtspunten[] = 'Het videobestand <code>' . e($videoPad ?: '(niet ingesteld)') . '</code> is niet gevonden. De website draait in demomodus. Zet de film in de map <code>media/</code> of pas het pad aan bij <a href="instellingen.php">Instellingen</a>.';
 }
+<<<<<<< HEAD
 if ($aantalActief === 0) {
     $aandachtspunten[] = 'Er zijn nog geen actieve infopunten. <a href="punt.php">Voeg het eerste punt toe.</a>';
+=======
+if ($aantalActief < 30) {
+    $aandachtspunten[] = "Er zijn $aantalActief actieve infopunten. De briefing vraagt om minimaal 30.";
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 }
 if ($aantalRoute < 2) {
     $aandachtspunten[] = 'Er is nog geen route ingevoerd. De boot vaart nu rechtstreeks van punt naar punt. <a href="route.php">Route invoeren</a>.';

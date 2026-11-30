@@ -34,7 +34,10 @@ async function start() {
   const route = new Route(routeData);
   const bereik = Number(instellingen.punt_bereik_seconden) || 12;
   if (instellingen.colofon_makers) $('colofon-makers').textContent = instellingen.colofon_makers;
+<<<<<<< HEAD
   if (instellingen.intro_tekst) $('start-intro').textContent = instellingen.intro_tekst;
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 
   // ---------- Speler ----------
   const app = $('app');
@@ -49,14 +52,19 @@ async function start() {
 
   // ---------- Onderdelen ----------
   const bronscherm = new Bronscherm($('bronscherm'), {
+<<<<<<< HEAD
     // Tijdens een bron staat de film stil; daarna vaart de boot verder als hij voer of even stopte.
     onOpen: () => { bronscherm.speeldeAl = speler.speelt || stop !== null; annuleerStop(); speler.pauzeer(); },
+=======
+    onOpen: () => { bronscherm.speeldeAl = speler.speelt; speler.pauzeer(); },
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     onSluit: () => { if (bronscherm.speeldeAl) speler.speel(); },
   });
 
   const paneel = new Infopaneel($('infopaneel'), {
     nummerVan,
     onBron: (bronnen, i) => bronscherm.toon(bronnen, i),
+<<<<<<< HEAD
     onAanraking: () => wachtOpBezoeker(),
     onGesloten: () => { if (stop) verderVaren(); },
     onVerder: () => verderVaren(),
@@ -124,6 +132,10 @@ async function start() {
   // Zelf op afspelen drukken tijdens een stop = verder varen.
   speler.addEventListener('status', () => { if (speler.speelt && stop) annuleerStop(); });
 
+=======
+  });
+
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   const kaart = new Kaart($('kaart'), {
     vak: document.querySelector('.kaartvak'),
     volgKnop: $('knop-volg'),
@@ -158,6 +170,10 @@ async function start() {
   function bijwerken(t) {
     const pos = route.positie(t);
     kaart.zetBoot(pos, speler.richting);
+<<<<<<< HEAD
+=======
+    kaart.zetGevaren(route.gevarenTot(t));
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 
     const actief = actiefOp(t);
     kaart.zetStatus(t, actief?.id ?? null);
@@ -196,6 +212,7 @@ async function start() {
 
   function vaarNaar(p) {
     verbergTip();
+<<<<<<< HEAD
     kaart.hervatVolgen(false);
     if (stopSeconden > 0) {
       stopBij(p);                                // varen naar het punt en daar even stoppen
@@ -206,6 +223,13 @@ async function start() {
       if (!speler.speelt) speler.speel();
     }
     kaart.toonPunt(p);
+=======
+    paneel.toon(p, { doorGebruiker: true });   // eerst tonen, dan springen: zo opent het paneel maar één keer
+    speler.zoek(p.tijdstip);
+    kaart.hervatVolgen(false);
+    kaart.toonPunt(p);
+    if (!speler.speelt) speler.speel();
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   }
 
   // ---------- Bediening ----------
@@ -254,7 +278,10 @@ async function start() {
   });
 
   function naarStart() {
+<<<<<<< HEAD
     annuleerStop();
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     sluitColofon();
     bronscherm.sluit();
     hulp.hidden = true;
@@ -270,7 +297,11 @@ async function start() {
 
   new Kiosk({
     seconden: Number(instellingen.inactiviteit_seconden) || 120,
+<<<<<<< HEAD
     isBezig: () => speler.speelt || (stop !== null && !stop.wacht),
+=======
+    isBezig: () => speler.speelt,
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     isStartscherm: () => !startscherm.classList.contains('is-weg'),
     opReset: naarStart,
   });

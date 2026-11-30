@@ -1,7 +1,11 @@
 /**
  * Interactieve kaart met Leaflet + OpenStreetMap (TO §5).
  *
+<<<<<<< HEAD
  * - De route van de boot als lichtblauwe gracht-lijn.
+=======
+ * - De route van de boot als gracht-lijn, met daarover de al gevaren route.
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
  * - Genummerde, aantikbare infopunten.
  * - Een bootje dat meebeweegt en meedraait met de vaarrichting.
  * - De kaart volgt de boot; na zelf schuiven of zoomen stopt volgen even.
@@ -41,7 +45,11 @@ export class Kaart {
       inertia: true,
       tapTolerance: 25,
     });
+<<<<<<< HEAD
     L.control.zoom({ position: 'topright', zoomInTitle: 'Inzoomen', zoomOutTitle: 'Uitzoomen' }).addTo(this.map);
+=======
+    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Inzoomen', zoomOutTitle: 'Uitzoomen' }).addTo(this.map);
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     this.map.attributionControl.setPrefix(false);
 
     this.#tegels();
@@ -77,8 +85,15 @@ export class Kaart {
 
   #tekenRoute() {
     const lijn = this.route.latlngs;
+<<<<<<< HEAD
     // De gracht als lichtblauwe lijn (blijft ook zonder kaarttegels zichtbaar).
     L.polyline(lijn, { color: '#a9d6e2', weight: 22, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(this.map);
+=======
+    // Kade + water: twee lijnen over elkaar geven het idee van een gracht.
+    L.polyline(lijn, { color: '#a8240f', weight: 30, opacity: 0.25, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(this.map);
+    L.polyline(lijn, { color: '#a9d6e2', weight: 22, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(this.map);
+    this.gevaren = L.polyline([], { color: '#247065', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round', dashArray: '1 14', interactive: false }).addTo(this.map);
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
   }
 
   #tekenPunten() {
@@ -140,6 +155,10 @@ export class Kaart {
     this.#volg(ll);
   }
 
+<<<<<<< HEAD
+=======
+  zetGevaren(latlngs) { this.gevaren.setLatLngs(latlngs); }
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
 
   /** Markeer gepasseerde en actieve punten (alleen wijzigingen aanraken). */
   zetStatus(tijd, actiefId) {

@@ -7,7 +7,11 @@
  * - Demomodus: zolang er geen videobestand is (of het laden mislukt) loopt er een
  *   virtuele klok, zodat kaart, tijdlijn en infopunten getest kunnen worden.
  *
+<<<<<<< HEAD
  * Gebeurtenissen: 'tijd' (detail: seconden), 'sprong' (bij zoeken), 'status', 'einde'.
+=======
+ * Gebeurtenissen: 'tijd' (detail: seconden), 'status', 'einde'.
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
  */
 export class Speler extends EventTarget {
   constructor(video, { duur = 600, achteruitSnelheid = 1 } = {}) {
@@ -80,7 +84,10 @@ export class Speler extends EventTarget {
     if (!this.demo) {
       try { this.video.currentTime = this._t; } catch { /* nog niet geladen */ }
     }
+<<<<<<< HEAD
     this.#meld('sprong', this._t);   // een sprong (geen gewoon afspelen)
+=======
+>>>>>>> 7a4c280f8442b92edb30b29f6d3a81cf36a0ea19
     this.#meld('tijd', this._t);
   }
 
